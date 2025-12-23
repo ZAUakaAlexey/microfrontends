@@ -1,0 +1,27 @@
+{
+  "name": "host",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Host Shell Application - Rspack Module Federation",
+  "scripts": {
+    "dev": "rspack serve --mode development",
+    "build": "rspack build --mode production",
+    "preview": "npx serve dist -p 3000"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "^1.92.0",
+    "@tanstack/router-plugin": "^1.143.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "zustand": "^5.0.9"
+  },
+  "devDependencies": {
+    "@rspack/cli": "^1.0.0",
+    "@rspack/core": "^1.0.0",
+    "@rspack/plugin-react-refresh": "^1.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "react-refresh": "^0.14.0",
+    "typescript": "^5.4.0"
+  }
+}

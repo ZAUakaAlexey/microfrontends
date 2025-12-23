@@ -1,0 +1,31 @@
+{
+  "name": "microfrontends-rspack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Microfrontends Demo with Rspack + Module Federation",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter host dev\" \"pnpm --filter products dev\" \"pnpm --filter cart dev\"",
+    "dev:host": "pnpm --filter host dev",
+    "dev:products": "pnpm --filter products dev",
+    "dev:cart": "pnpm --filter cart dev",
+    "build": "pnpm --filter products build && pnpm --filter cart build && pnpm --filter host build",
+    "build:parallel": "concurrently \"pnpm --filter host build\" \"pnpm --filter products build\" \"pnpm --filter cart build\"",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "check:fix": "biome check --write .",
+    "clean": "rm -rf host/dist products/dist cart/dist node_modules host/node_modules products/node_modules cart/node_modules pnpm-lock.yaml",
+    "preinstall": "npx only-allow pnpm"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "concurrently": "^8.2.2",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
